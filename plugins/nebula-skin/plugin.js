@@ -51,6 +51,11 @@ ${wallpaper ? `
 :root[data-hermes-theme="nebula"] [data-contrib-shell] [data-pane-host]:has([data-slot="group-chat-message-content"]):not(:has([data-preview-annotate-destination="group"])) {
   background-color: var(--ui-chat-surface-background);
 }
+/* Gateway-backed rooms use a section/log/composer layout, not either legacy
+   group marker above. Paint that room root, including before its first message. */
+:root[data-hermes-theme="nebula"] [data-contrib-shell] section:has(> div > [role="log"]):has([data-slot="room-composer-surface"]) {
+  background-color: var(--ui-chat-surface-background);
+}
 /* Bot Mode: the roster is a pane tree-group painting the EDITOR surface, not
    the sessions sidebar. Give that group the sidebar's near-opaque fill so bot
    rows and previews sit on a panel, not on raw wallpaper. */
