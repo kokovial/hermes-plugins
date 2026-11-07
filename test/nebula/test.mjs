@@ -74,6 +74,8 @@ import {harmonize,readableInk} from ${JSON.stringify(path.join(src, 'themes/colo
 const DEFAULT_TYPOGRAPHY={fontSans:'sans-serif',fontMono:'monospace'};
 const nousTheme={}; const $chatFontFamily={get:()=>null};
 const resolveChatFontFamily=(v,f)=>v||f; const setAppearance=()=>{};
+// Boot-palette persistence is a host startup concern, not a theme-paint dependency in this isolated fixture.
+const writeBootPalette=()=>{};
 const INJECTED_FONT_URLS=new Set();
 ${applyPart}
 window.paint=(theme,mode)=>applyTheme({...theme,name:theme.name+'-'+mode,colors:mode==='dark'?theme.darkColors:theme.colors},mode,'sans-serif');`

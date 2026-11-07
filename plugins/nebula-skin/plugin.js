@@ -44,6 +44,13 @@ ${wallpaper ? `
 :root[data-hermes-theme="nebula"] [data-slot="sidebar-wrapper"] {
   background-color: transparent;
 }
+/* Group rooms do not paint the native chat-surface token themselves. Give the
+   room the same reading veil as ordinary chat. Older hosts lack the room-root
+   marker; paint their pane once instead, never both pane and room. */
+:root[data-hermes-theme="nebula"] [data-contrib-shell] [data-preview-annotate-destination="group"],
+:root[data-hermes-theme="nebula"] [data-contrib-shell] [data-pane-host]:has([data-slot="group-chat-message-content"]):not(:has([data-preview-annotate-destination="group"])) {
+  background-color: var(--ui-chat-surface-background);
+}
 /* Bot Mode: the roster is a pane tree-group painting the EDITOR surface, not
    the sessions sidebar. Give that group the sidebar's near-opaque fill so bot
    rows and previews sit on a panel, not on raw wallpaper. */
