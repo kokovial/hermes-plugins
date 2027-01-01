@@ -17,7 +17,7 @@ Small, optional customizations for the native [Hermes Desktop](https://hermes-ag
 Clone and inspect the plugin you want before installing:
 
 ```sh
-git clone https://github.com/wevial/hermes-plugins.git
+git clone https://github.com/kokovial/hermes-plugins.git
 cd hermes-plugins
 # Run on the computer running the Desktop app, not just its remote backend.
 PLUGIN=theme-studio  # or font-picker
